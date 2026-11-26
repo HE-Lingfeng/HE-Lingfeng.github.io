@@ -3,483 +3,200 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta
-      name="description"
-      content="Lingfeng He's One Person Lab: a personal AI research studio where one human leader works with an AI crew on multimodal reasoning, generative AI, agents, and research notes."
-    />
-    <title>Lingfeng He's One Person Lab</title>
+    <meta name="description" content="Lingfeng He&#x27;s independent research studio. Multimodal reasoning and generation, AI agents, Web3, selected publications, and research notes." />
+    <meta name="color-scheme" content="dark light" />
+    <title>Lingfeng He&#x27;s One Person Lab</title>
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <script>
       (() => {
-        const savedTheme = localStorage.getItem("theme");
-        document.documentElement.dataset.theme =
-          savedTheme === "light" ? "light" : "dark";
+        let theme = "dark";
+        try {
+          if (localStorage.getItem("theme") === "light") theme = "light";
+        } catch { /* Use the default theme when storage is unavailable. */ }
+        document.documentElement.dataset.theme = theme;
       })();
     </script>
-    <link rel="stylesheet" href="/css/fonts.css" />
-    <link rel="stylesheet" href="/css/style.css?v=20261111.3" />
-    <script src="/js/theme.js?v=20260521" defer></script>
-    <script src="/js/navigation.js?v=20261111.2" defer></script>
+    <link rel="stylesheet" href="/css/fonts.css?v=20261127.2" />
+    <link rel="stylesheet" href="/css/style.css?v=20261127.5" />
+    <script src="/js/theme.js?v=20261126" defer></script>
+    <script src="/js/navigation.js?v=20261126" defer></script>
   </head>
-  <body class="home">
+  <body class="home" id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Lingfeng He's One Person Lab homepage">
-        <span class="brand-mark">HLF</span>
-        <span class="brand-text">Lingfeng He's One Person Lab</span>
+      <a class="brand" href="/" aria-label="HLF Lab: 1 human + N AI agents — homepage">
+        <span class="brand-name">HLF Lab:</span>
+        <span class="brand-tagline">1 <em>human</em> + N <em>AI agents</em></span>
       </a>
-      <div class="header-actions">
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="#crew">
-            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="9" cy="8" r="3" />
-              <path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 5a3 3 0 0 1 0 6m5 9v-2a4 4 0 0 0-3-3.9" />
-            </svg>
-            Crew
-          </a>
-          <a href="#research">
-            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 3h6m-5 0v7l-5 8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8V3M7.5 14h9" />
-            </svg>
-            Research
-          </a>
-          <a href="#work">
-            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="7" width="18" height="13" rx="3" />
-              <path d="M8 7V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1M3 13a22 22 0 0 0 18 0m-9 1.5v2" />
-            </svg>
-            Work
-          </a>
-          <a href="#contact">
-            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="3" />
-              <path d="m4 7 8 6 8-6" />
-            </svg>
-            Contact
-          </a>
-        </nav>
-        <button
-          class="theme-toggle"
-          type="button"
-          data-theme-toggle
-          aria-label="Switch to light theme"
-          aria-pressed="true"
-        >
-          <span class="theme-toggle-knob" aria-hidden="true"></span>
-          <span class="theme-toggle-text" data-theme-toggle-text>Dark</span>
-        </button>
-      </div>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#research">Research</a>
+        <a href="#work">Work</a>
+        <a href="/posts/">Notes</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle
+        aria-label="Switch to light theme" aria-pressed="true">
+        <svg class="icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.9 12.9A9 9 0 0 1 11.1 3a9 9 0 1 0 9.8 9.9Z" />
+        </svg>
+        <svg class="icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 3v1m0 16v1M3 12h1m16 0h1M5.6 5.6l.8.8m11.2 11.2.8.8m0-12.8-.8.8M6.4 17.6l-.8.8" />
+        </svg>
+        <span data-theme-toggle-text>Dark</span>
+      </button>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
+        <picture class="portrait">
+          <source srcset="/assets/portrait.webp" type="image/webp" />
+          <img src="/assets/portrait.jpg" alt="Lingfeng He" width="800" height="800" fetchpriority="high" />
+        </picture>
+        <div class="hero-heading">
+          <h1 id="hero-title">Lingfeng He（何凌峰）</h1>
+        </div>
         <div class="hero-copy">
-          <h1 id="hero-title">
-            <span class="hero-name-primary">HLF Lab</span>
-          </h1>
-          <p class="hero-intro">
-            A personal research studio led by one human leader and supported by
-            a small AI crew, built to shape a complete, rational research
-            system with elegance, discipline, and genuine curiosity.
-          </p>
-
-          <dl class="identity-strip" aria-label="Lab status">
-            <div>
-              <dt>Leader</dt>
-              <dd>Lingfeng He</dd>
-            </div>
-            <div>
-              <dt>Base</dt>
-              <dd>Nanjing</dd>
-            </div>
-            <div>
-              <dt>Focus</dt>
-              <dd>Reasoning / Generation / Agents</dd>
-            </div>
-          </dl>
-          <div class="hero-actions" aria-label="Primary links">
-            <a class="button primary" href="#crew">Meet the Crew</a>
-            <a class="button" href="#research">Research Lens</a>
-            <a class="button" href="mailto:lingfeng.he@njust.edu.cn">Email</a>
-            <a class="button quiet" href="https://github.com/HE-Lingfeng">GitHub</a>
-            <a class="button quiet" href="https://xhslink.com/m/6xls4WDLDLg">RedNote</a>
+          <div class="hero-intro">
+            <p>I am a Ph.D. candidate. I work on multimodal reasoning and generation, with broader interests in AI agents and Web3. I am also a strong proponent of libertarian principles.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="button primary" href="#contact">Get in touch</a>
           </div>
         </div>
-
-        <aside class="lab-console" aria-label="Lab leader">
-          <picture>
-            <source srcset="/assets/portrait.webp" type="image/webp" />
-            <img
-              class="avatar"
-              src="/assets/portrait.jpg"
-              alt="Lingfeng He portrait"
-              width="800"
-              height="800"
-              fetchpriority="high"
-            />
-          </picture>
-          <div class="leader-badge">
-            <span>Lab Leader</span>
-            <strong>Lingfeng He</strong>
-            <small>Ph.D. Student at NJUST</small>
-          </div>
-        </aside>
       </section>
 
-      <section class="section crew-section" id="crew" aria-labelledby="crew-title">
-        <div class="section-heading crew-heading">
-          <h2 id="crew-title">AI Crew</h2>
-          <p>Five working roles that carry the lab from literature intake to durable research output.</p>
-        </div>
+      <section class="section" id="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <div class="education-list">
+          <article class="education-item">
+            <div class="education-heading">
+              <h3>Nanjing University of Science and Technology</h3>
+              <p class="education-period"><time datetime="2024-09">Sep 2024</time> – Present</p>
+            </div>
+            <p class="education-degree">Ph.D. in CS (in progress)</p>
+          </article>
 
-        <div class="crew-grid">
-          <article class="crew-card featured">
-            <div class="crew-card-head">
-              <picture>
-            <source srcset="/assets/crew/ada.webp" type="image/webp" />
-            <img
-              class="crew-avatar"
-              src="/assets/crew/ada.png"
-              alt="Ada avatar"
-              width="144"
-              height="144"
-              loading="lazy"
-            />
-          </picture>
+          <article class="education-item">
+            <div class="education-heading">
+              <h3>Beijing Foreign Studies University</h3>
+              <p class="education-period"><time datetime="2019">2019</time>–<time datetime="2024">2024</time></p>
+            </div>
+            <p class="education-degree">Bachelor’s degree in CS</p>
+            <dl class="education-studies">
               <div>
-                <p class="crew-role">Literature Secretary</p>
-                <h3>Ada</h3>
+                <dt><time datetime="2019-09">Sep 2019</time> – <time datetime="2020-06">Jun 2020</time></dt>
+                <dd>I began my undergraduate studies in English Translation at the School of English and International Studies (SEIS).</dd>
               </div>
-            </div>
-            <p>
-              Collects papers, parses PDFs, keeps Zotero-oriented metadata tidy,
-              and prepares structured source material for the rest of the lab.
-            </p>
-            <div class="capability-row">
-              <span>PDF ingest</span>
-              <span>Zotero</span>
-              <span>Search</span>
-            </div>
-          </article>
-          <article class="crew-card">
-            <div class="crew-card-head">
-              <picture>
-                <source srcset="/assets/crew/mira.webp" type="image/webp" />
-                <img
-                  class="crew-avatar"
-                  src="/assets/crew/mira.png"
-                  alt="Mira avatar"
-                  width="144"
-                  height="144"
-                  loading="lazy"
-                />
-              </picture>
               <div>
-                <p class="crew-role">Reading Director</p>
-                <h3>Mira</h3>
+                <dt><time datetime="2020-09">Sep 2020</time> – <time datetime="2024-09">Sep 2024</time></dt>
+                <dd>I transferred to the CS program at the School of Information Science and Technology (SIST), where I completed my bachelor’s degree.</dd>
               </div>
-            </div>
-            <p>
-              Reads papers in chunks, synthesizes reports, performs method deep
-              dives, and turns claims, methods, results, and limits into usable judgment.
-            </p>
-            <div class="capability-row">
-              <span>Deep read</span>
-              <span>Methods</span>
-              <span>Limits</span>
-            </div>
-          </article>
-          <article class="crew-card">
-            <div class="crew-card-head">
-              <picture>
-                <source srcset="/assets/crew/noah.webp" type="image/webp" />
-                <img
-                  class="crew-avatar"
-                  src="/assets/crew/noah.png"
-                  alt="Noah avatar"
-                  width="144"
-                  height="144"
-                  loading="lazy"
-                />
-              </picture>
-              <div>
-                <p class="crew-role">Proposal Director</p>
-                <h3>Noah</h3>
-              </div>
-            </div>
-            <p>
-              Searches for gaps, turns observations into candidate proposals,
-              and sketches experiment plans that stay grounded in falsifiable questions.
-            </p>
-            <div class="capability-row">
-              <span>Gap finding</span>
-              <span>Ideas</span>
-              <span>Experiments</span>
-            </div>
-          </article>
-          <article class="crew-card">
-            <div class="crew-card-head">
-              <picture>
-                <source srcset="/assets/crew/iris.webp" type="image/webp" />
-                <img
-                  class="crew-avatar"
-                  src="/assets/crew/iris.png"
-                  alt="Iris avatar"
-                  width="144"
-                  height="144"
-                  loading="lazy"
-                />
-              </picture>
-              <div>
-                <p class="crew-role">Knowledge Secretary</p>
-                <h3>Iris</h3>
-              </div>
-            </div>
-            <p>
-              Converts reading into literature cards, journals, and durable
-              memory, keeping the lab's local knowledge base organized and reusable.
-            </p>
-            <div class="capability-row">
-              <span>Cards</span>
-              <span>Journal</span>
-              <span>Memory</span>
-            </div>
-          </article>
-          <article class="crew-card">
-            <div class="crew-card-head">
-              <picture>
-                <source srcset="/assets/crew/theo.webp" type="image/webp" />
-                <img
-                  class="crew-avatar"
-                  src="/assets/crew/theo.png"
-                  alt="Theo avatar"
-                  width="144"
-                  height="144"
-                  loading="lazy"
-                />
-              </picture>
-              <div>
-                <p class="crew-role">Communications Director</p>
-                <h3>Theo</h3>
-              </div>
-            </div>
-            <p>
-              Shapes drafts, presentation plans, and research-group briefings
-              from the lab's accumulated reading, proposals, and experiment direction.
-            </p>
-            <div class="capability-row">
-              <span>Writing</span>
-              <span>Slides</span>
-              <span>Notion</span>
-            </div>
+            </dl>
           </article>
         </div>
       </section>
 
-      <section class="section research-grid" id="research" aria-labelledby="research-title">
-        <div class="section-heading">
-          <p class="eyebrow">Research Lens</p>
-          <h2 id="research-title">Current Research Directions</h2>
-        </div>
-        <div class="cards">
-          <article class="field-card">
-            <span>01</span>
-            <h3>Multimodal LLM Reasoning</h3>
+      <section class="section" id="research" aria-labelledby="research-title">
+        <h2 id="research-title">Research</h2>
+        <div class="research-list">
+          <article class="research-item">
+            <h3>Multimodal reasoning</h3>
             <p>Understanding and improving how multimodal models reason across language, images, context, and implicit intent.</p>
           </article>
-          <article class="field-card">
-            <span>02</span>
-            <h3>Image Editing and Generation</h3>
-            <p>Designing generative systems that follow high-level goals, preserve semantic consistency, and produce controllable visual changes.</p>
+          <article class="research-item">
+            <h3>Multimodal generation</h3>
+            <p>Developing models that generate and edit content across modalities, with a focus on controllability, semantic consistency, and alignment with user intent.</p>
           </article>
-          <article class="field-card">
-            <span>03</span>
-            <h3>AI Agents</h3>
+          <article class="research-item">
+            <h3>AI agent</h3>
             <p>Exploring agents that can plan, call tools, inspect feedback, and complete long-horizon tasks with dependable reasoning.</p>
           </article>
         </div>
       </section>
 
       <section class="section" id="work" aria-labelledby="work-title">
-        <div class="section-heading">
-          <p class="eyebrow">Lab Output</p>
-          <h2 id="work-title">Selected research, publications, and systems.</h2>
-        </div>
-
+        <h2 id="work-title">Publications</h2>
         <div class="work-list">
-          <div class="work-group-label">
-            <span>Papers</span>
-          </div>
-
           <article class="work-item">
-            <div class="work-meta">
-              <div class="work-meta-labels">
-                <span>2026</span>
-                <span>Preprint</span>
-              </div>
-              <div class="work-figure">
-                <img
-                  src="/assets/papers/msvi.webp"
-                  alt="MSVI pipeline showing structured edit planning, adaptive grounding, and flow-matching generation"
-                  width="700"
-                  height="762"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </div>
+            <a class="work-figure" href="/assets/papers/msvi.webp" aria-label="View figure: Learning Minimal Sufficient Visual Intervention for Instruction-Based Image Editing">
+              <img src="/assets/papers/msvi.webp" alt="MSVI pipeline showing structured edit planning, adaptive grounding, and flow-matching generation" width="700" height="762" loading="lazy" decoding="async" />
+            </a>
             <div class="work-content">
-              <h3>
-                Learning Minimal Sufficient Visual Intervention for
-                Instruction-Based Image Editing
-              </h3>
-              <p class="authors">First author</p>
-              <p>
-                MSVI learns the visual changes needed to follow an editing
-                instruction while preserving unrelated content. A multimodal
-                planner predicts a structured edit specification, which a
-                compiler grounds with SAM 3 when needed and converts into
-                conditions for a flow-matching editor. The MSVI-13K dataset
-                provides structured annotations for training both the planner
-                and the editor.
-              </p>
+              <h3>Learning Minimal Sufficient Visual Intervention for Instruction-Based Image Editing</h3>
+              <p class="work-meta">2026 · Preprint · First author</p>
+              <p>MSVI learns the visual changes needed to follow an editing instruction while preserving unrelated content. A multimodal planner predicts a structured edit specification, which a compiler grounds with SAM 3 when needed and converts into conditions for a flow-matching editor. The MSVI-13K dataset provides structured annotations for training both the planner and the editor.</p>
             </div>
           </article>
-
-          <article class="work-item highlight">
-            <div class="work-meta">
-              <div class="work-meta-labels">
-                <span>2026</span>
-                <span>Preprint</span>
-              </div>
-              <a class="work-figure" href="/assets/papers/r-genie.webp">
-                <img
-                  src="/assets/papers/r-genie.webp"
-                  alt="R-Genie architecture for reasoning-guided image editing"
-                  width="710"
-                  height="740"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-            </div>
+          <article class="work-item">
+            <a class="work-figure" href="/assets/papers/r-genie.webp" aria-label="View figure: Reasoning-Guided Generative Image Editing">
+              <img src="/assets/papers/r-genie.webp" alt="R-Genie architecture for reasoning-guided image editing" width="710" height="740" loading="lazy" decoding="async" />
+            </a>
             <div class="work-content">
-              <p class="publication-status">arXiv preprint</p>
               <h3>Reasoning-Guided Generative Image Editing</h3>
-              <p class="authors">Co-first author</p>
-              <p>
-                This work explores image editing tasks that require world
-                knowledge, abstract intent, and implicit user needs, studying how
-                multimodal language understanding can be connected with visual
-                generation through a more robust reasoning bridge.
-              </p>
+              <p class="work-meta">2026 · arXiv preprint · Co-first author</p>
+              <p>This work explores image editing tasks that require world knowledge, abstract intent, and implicit user needs, studying how multimodal language understanding can be connected with visual generation through a more robust reasoning bridge.</p>
               <div class="link-row">
                 <a href="https://arxiv.org/abs/2505.17768">arXiv</a>
               </div>
             </div>
           </article>
-
           <article class="work-item">
-            <div class="work-meta">
-              <div class="work-meta-labels">
-                <span>2023</span>
-                <span>Past Work</span>
-              </div>
-              <a class="work-figure" href="/assets/papers/roi-extraction.webp">
-                <img
-                  src="/assets/papers/roi-extraction.webp"
-                  alt="Multiscale pseudo-label generation and contrastive learning for ROI extraction"
-                  width="1092"
-                  height="510"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-            </div>
+            <a class="work-figure" href="/assets/papers/roi-extraction.webp" aria-label="View figure: Weakly-supervised ROI Extraction Method Based on Contrastive Learning for Remote Sensing Images">
+              <img src="/assets/papers/roi-extraction.webp" alt="Multiscale pseudo-label generation and contrastive learning for ROI extraction" width="1092" height="510" loading="lazy" decoding="async" />
+            </a>
             <div class="work-content">
-              <p class="publication-status">IGARSS 2023 · EI indexed</p>
-              <h3>
-                Weakly-supervised ROI Extraction Method Based on Contrastive
-                Learning for Remote Sensing Images
-              </h3>
-              <p class="authors">First author</p>
-              <p>
-                This work uses Grad-CAM to generate pseudo labels and applies
-                contrastive learning to mitigate label noise in weakly supervised
-                ROI extraction for remote sensing images.
-              </p>
+              <h3>Weakly-supervised ROI Extraction Method Based on Contrastive Learning for Remote Sensing Images</h3>
+              <p class="work-meta">2023 · IGARSS · EI indexed · First author</p>
+              <p>This work uses Grad-CAM to generate pseudo labels and applies contrastive learning to mitigate label noise in weakly supervised ROI extraction for remote sensing images.</p>
               <div class="link-row">
                 <a href="https://arxiv.org/abs/2305.05887">arXiv</a>
                 <a href="https://ieeexplore.ieee.org/document/10283054">IEEE Xplore</a>
               </div>
             </div>
           </article>
-
-          <div class="work-group-label">
-            <span>Projects</span>
-          </div>
-
-          <article class="work-item">
-            <div class="work-meta">
-              <span>AI System</span>
-            </div>
-            <div class="work-content">
-              <p class="publication-status">YOLO + DeepSeek</p>
-              <h3>Animal Health Monitoring System</h3>
-              <p>
-                A farm animal monitoring system that uses YOLO-based behavior
-                detection, tracking, video streams, and DeepSeek-powered health
-                analysis to help inspect activity patterns and potential risks.
-              </p>
-            </div>
-          </article>
-
-          <article class="work-item">
-            <div class="work-meta">
-              <span>Agent Lab</span>
-            </div>
-            <div class="work-content">
-              <p class="publication-status">Multi-agent research assistant</p>
-              <h3>LabCrew Agent Design</h3>
-              <p>
-                A local-first research assistant built around a coordinator and
-                focused subagents for paper reading, literature cards, proposal
-                generation, experiment planning, writing, and presentation work.
-              </p>
-              <div class="link-row project-links">
-                <a href="https://github.com/HE-Lingfeng/LabCrew.git" aria-label="LabCrew GitHub repository">
-                  <span>GitHub</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
         </div>
       </section>
 
-      <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-        <div>
-          <p class="eyebrow">Contact</p>
-          <h2 id="contact-title">Research and collaboration.</h2>
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <div class="project-list">
+          <article class="project-item">
+            <h3>Animal Health Monitoring System</h3>
+            <p>A farm animal monitoring system that uses YOLO-based behavior detection, tracking, video streams, and DeepSeek-powered health analysis to help inspect activity patterns and potential risks.</p>
+          </article>
+          <article class="project-item">
+            <h3>LabCrew Agent Design</h3>
+            <p>A local-first research assistant built around a coordinator and focused subagents for paper reading, literature cards, proposal generation, experiment planning, writing, and presentation work.</p>
+            <div class="link-row">
+              <a href="https://github.com/HE-Lingfeng/LabCrew.git" aria-label="LabCrew GitHub repository">GitHub</a>
+            </div>
+          </article>
         </div>
-        <div class="contact-links">
-          <a class="contact-button contact-email" href="mailto:lingfeng.he@njust.edu.cn">
-            <span>Email</span>
-            <small>lingfeng.he at njust dot edu dot cn</small>
-          </a>
-          <a class="contact-button" href="https://github.com/HE-Lingfeng">
-            <span>GitHub</span>
-            <small>@HE-Lingfeng</small>
-          </a>
-          <a class="contact-button" href="https://xhslink.com/m/6xls4WDLDLg">
-            <span>RedNote</span>
-            <small>@ApolloSip</small>
-          </a>
-        </div>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <dl class="contact-list">
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:lingfeng.he@njust.edu.cn">lingfeng.he@njust.edu.cn</a></dd>
+          </div>
+          <div>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/HE-Lingfeng">@HE-Lingfeng</a></dd>
+          </div>
+          <div>
+            <dt>RedNote</dt>
+            <dd><a href="https://xhslink.com/m/6xls4WDLDLg">@ApolloSip</a></dd>
+          </div>
+        </dl>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>© 2026 Lingfeng He. Built as a One Person Lab for research notes, AI crews, and selected work.</p>
+      <p>© 2026 Lingfeng He</p>
+      <a href="#top">Back to top</a>
     </footer>
   </body>
 </html>

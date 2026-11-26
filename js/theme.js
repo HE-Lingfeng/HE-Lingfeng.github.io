@@ -21,7 +21,11 @@
 
   toggle.addEventListener("click", () => {
     const nextTheme = root.dataset.theme === "light" ? "dark" : "light";
-    localStorage.setItem("theme", nextTheme);
     applyTheme(nextTheme);
+    try {
+      localStorage.setItem("theme", nextTheme);
+    } catch {
+      // Theme switching still works when the browser blocks storage.
+    }
   });
 })();

@@ -11,10 +11,11 @@
 
   const updateNavigation = () => {
     frame = undefined;
-    header.toggleAttribute("data-scrolled", window.scrollY > 12);
+    header.toggleAttribute("data-scrolled", window.scrollY > 16);
     if (sections.length === 0) return;
 
-    const marker = Math.max(108, window.innerHeight * 0.25);
+    const marker = Math.max(header.getBoundingClientRect().bottom + 32,
+      window.innerHeight * 0.25);
     const atBottom = window.scrollY + window.innerHeight >=
       document.documentElement.scrollHeight - 1;
     let nextLink;

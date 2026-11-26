@@ -1,10 +1,35 @@
+/* Source: https://github.com/google/fonts/tree/main/ofl/googlesanscode */
+@font-face {
+  font-family: "Google Sans Code";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("/assets/fonts/google-sans-code/GoogleSansCode.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Google Sans Code";
+  font-style: italic;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("/assets/fonts/google-sans-code/GoogleSansCode-Italic.ttf") format("truetype");
+}
+
+:root {
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+  --font-text: var(--font-ui);
+  --font-code: "Google Sans Code", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-section: var(--font-code);
+}
+
+body,
+button,
+input,
+select,
+textarea,
+code,
+pre,
 blockquote {
-  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "STKaiti", "KaiTi", "SimKai", serif;
-}
-code {
-  font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Andale Mono", monospace;
-}
-pre code {
-  font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: .85em;
+  font-family: var(--font-ui);
 }

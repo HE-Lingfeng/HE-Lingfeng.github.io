@@ -1,60 +1,65 @@
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <title>404 Page not found | HLF Blog</title>
-    <link rel="stylesheet" href="/css/style.css?v=20260521" />
-    <link rel="stylesheet" href="/css/fonts.css" />
-    <link href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github.min.css" rel="stylesheet">
-
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="The requested page could not be found." />
+    <meta name="color-scheme" content="dark light" />
+    <title>Page not found — Lingfeng He&#x27;s One Person Lab</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <script>
+      (() => {
+        let theme = "dark";
+        try {
+          if (localStorage.getItem("theme") === "light") theme = "light";
+        } catch { /* Use the default theme when storage is unavailable. */ }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <link rel="stylesheet" href="/css/fonts.css?v=20261127.2" />
+    <link rel="stylesheet" href="/css/style.css?v=20261127.5" />
+    <script src="/js/theme.js?v=20261126" defer></script>
+    <script src="/js/navigation.js?v=20261126" defer></script>
   </head>
+  <body class="inner-page" id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="HLF Lab: 1 human + N AI agents — homepage">
+        <span class="brand-name">HLF Lab:</span>
+        <span class="brand-tagline">1 <em>human</em> + N <em>AI agents</em></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/#research">Research</a>
+        <a href="/#work">Work</a>
+        <a href="/posts/">Notes</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle
+        aria-label="Switch to light theme" aria-pressed="true">
+        <svg class="icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.9 12.9A9 9 0 0 1 11.1 3a9 9 0 1 0 9.8 9.9Z" />
+        </svg>
+        <svg class="icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 3v1m0 16v1M3 12h1m16 0h1M5.6 5.6l.8.8m11.2 11.2.8.8m0-12.8-.8.8M6.4 17.6l-.8.8" />
+        </svg>
+        <span data-theme-toggle-text>Dark</span>
+      </button>
+    </header>
 
-  <body>
-    <nav class="header">
-      <div class="banner">
-<a href="/" class="text">
-&Hfr;&Lfr;&Ffr; &Bfr;&Lfr;&Ofr;&Gfr;
-</a>
-</div>
+    <main id="main" tabindex="-1">
+      <section class="section page-section" aria-labelledby="error-title">
+        <h1 id="error-title">Page not found</h1>
+        <div class="error-content">
+          <p>This page may have moved or no longer exists.</p>
+          <a class="button primary" href="/">Back to home</a>
+        </div>
+      </section>
+    </main>
 
-      <div class="head-meta">
-      
-        <span>404 Page not found</span>
-        <span>2025-11-23</span>
-        
-        
-        
-        <span>1 / 1</span>
-      
-      </div>
-    </nav>
-
-
-<div class="container">
-<main>
-<h1>404 NOT FOUND</h1>
-</main>
-</div>
-
-<script async src="//yihui.org/js/center-img.js"></script>
-
-<footer>
-
-<div class="footer">
-  <ul class="menu">
-    
-  </ul>
-  
-</div>
-</footer>
-
-
-
-
-
-
-
-</body>
+    <footer class="site-footer">
+      <p>© 2026 Lingfeng He</p>
+      <a href="#top">Back to top</a>
+    </footer>
+  </body>
 </html>
