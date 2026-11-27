@@ -817,6 +817,15 @@ main,
     gap: var(--space-6);
   }
 
+  .section > h2,
+  .page-section > h1 {
+    font-size: 20px;
+  }
+
+  .section > :not(h1):not(h2) {
+    margin-inline-start: var(--space-2);
+  }
+
   .work-item {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
@@ -850,6 +859,7 @@ main,
   .work-figure {
     width: 160px;
     height: 144px;
+    justify-self: center;
   }
 
   .contact-list > div {
