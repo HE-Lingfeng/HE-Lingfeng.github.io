@@ -17,7 +17,7 @@
       })();
     </script>
     <link rel="stylesheet" href="/css/fonts.css?v=20261127.2" />
-    <link rel="stylesheet" href="/css/style.css?v=20261127.5" />
+    <link rel="stylesheet" href="/css/style.css?v=20261127.11" />
     <script src="/js/theme.js?v=20261126" defer></script>
     <script src="/js/navigation.js?v=20261126" defer></script>
   </head>
@@ -68,32 +68,80 @@
 
       <section class="section" id="education" aria-labelledby="education-title">
         <h2 id="education-title">Education</h2>
-        <div class="education-list">
-          <article class="education-item">
-            <div class="education-heading">
-              <h3>Nanjing University of Science and Technology</h3>
-              <p class="education-period"><time datetime="2024-09">Sep 2024</time> – Present</p>
-            </div>
-            <p class="education-degree">Ph.D. in CS (in progress)</p>
-          </article>
+        <div class="education-timeline">
+          <svg class="education-axis" aria-hidden="true" focusable="false">
+            <defs>
+              <marker id="education-timeline-arrow" markerWidth="8" markerHeight="10" refX="6" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M2 1 6 5 2 9" />
+              </marker>
+            </defs>
+            <line x1="8" y1="100%" x2="8" y2="4" marker-end="url(#education-timeline-arrow)" />
+          </svg>
+          <ol class="education-entries" aria-label="Education, most recent first">
+            <li class="education-entry education-entry-current">
+              <div class="education-school">
+                <h3>Nanjing University of Science and Technology</h3>
+                <p class="education-degree">Ph.D. in Computer Science</p>
+              </div>
+              <div class="study-timeline">
+                <svg class="study-axis" aria-hidden="true" focusable="false">
+                  <line x1="4" y1="8" x2="100%" y2="8" marker-end="url(#education-timeline-arrow)" />
+                </svg>
+                <ol class="study-points study-points-two" aria-label="Doctoral studies, from enrollment to the present">
+                  <li class="study-point">
+                    <p class="study-date"><time datetime="2024-09">2024.09</time></p>
+                    <p class="study-name">Started</p>
+                  </li>
+                  <li class="study-point study-point-current">
+                    <p class="study-date">Present</p>
+                    <p class="study-name">In progress</p>
+                  </li>
+                </ol>
+                <ol class="study-intervals study-intervals-single" aria-label="Doctoral major and school">
+                  <li class="study-interval">
+                    <p class="study-field">Computer Science</p>
+                    <p class="study-detail">CSE</p>
+                  </li>
+                </ol>
+              </div>
+            </li>
 
-          <article class="education-item">
-            <div class="education-heading">
-              <h3>Beijing Foreign Studies University</h3>
-              <p class="education-period"><time datetime="2019">2019</time>–<time datetime="2024">2024</time></p>
-            </div>
-            <p class="education-degree">Bachelor’s degree in CS</p>
-            <dl class="education-studies">
-              <div>
-                <dt><time datetime="2019-09">Sep 2019</time> – <time datetime="2020-06">Jun 2020</time></dt>
-                <dd>I began my undergraduate studies in English Translation at the School of English and International Studies (SEIS).</dd>
+            <li class="education-entry">
+              <div class="education-school">
+                <h3>Beijing Foreign Studies University</h3>
+                <p class="education-degree">B.Eng. in Computer Science</p>
               </div>
-              <div>
-                <dt><time datetime="2020-09">Sep 2020</time> – <time datetime="2024-09">Sep 2024</time></dt>
-                <dd>I transferred to the CS program at the School of Information Science and Technology (SIST), where I completed my bachelor’s degree.</dd>
+              <div class="study-timeline">
+                <svg class="study-axis" aria-hidden="true" focusable="false">
+                  <line x1="4" y1="8" x2="100%" y2="8" marker-end="url(#education-timeline-arrow)" />
+                </svg>
+                <ol class="study-points study-points-three" aria-label="Undergraduate milestones, from enrollment through graduation">
+                  <li class="study-point">
+                    <p class="study-date"><time datetime="2019-09">2019.09</time></p>
+                    <p class="study-name">Started</p>
+                  </li>
+                  <li class="study-point">
+                    <p class="study-date"><time datetime="2020-09">2020.09</time></p>
+                    <p class="study-name">Switched majors</p>
+                  </li>
+                  <li class="study-point">
+                    <p class="study-date"><time datetime="2024-06">2024.06</time></p>
+                    <p class="study-name">Graduated</p>
+                  </li>
+                </ol>
+                <ol class="study-intervals" aria-label="Undergraduate majors, by study period">
+                  <li class="study-interval">
+                    <p class="study-field">English Language</p>
+                    <p class="study-detail"><abbr title="School of English and International Studies">SEIS</abbr></p>
+                  </li>
+                  <li class="study-interval">
+                    <p class="study-field">Computer Science</p>
+                    <p class="study-detail"><abbr title="School of Information Science and Technology">SIST</abbr></p>
+                  </li>
+                </ol>
               </div>
-            </dl>
-          </article>
+            </li>
+          </ol>
         </div>
       </section>
 

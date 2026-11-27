@@ -376,7 +376,6 @@ main,
   border-top: 1px solid var(--line);
 }
 
-.education-list,
 .research-list,
 .work-list,
 .project-list {
@@ -385,50 +384,190 @@ main,
   min-width: 0;
 }
 
-.education-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-5);
-}
-
-.education-heading h3 {
-  flex: 1 1 360px;
+.education-timeline {
+  --education-indent: 32px;
+  position: relative;
   min-width: 0;
+  padding-left: var(--education-indent);
 }
 
-.education-period {
-  flex: none;
-  color: var(--subtle);
-  font-size: 14px;
-  line-height: 28px;
+.education-axis,
+.study-axis {
+  position: absolute;
+  overflow: visible;
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.education-axis {
+  top: -16px;
+  left: -4px;
+  width: 16px;
+  height: calc(100% + 16px);
+}
+
+.education-entries {
+  display: grid;
+  gap: var(--space-9);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.education-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-6);
+}
+
+.education-entry::before,
+.study-point::before {
+  box-sizing: border-box;
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--subtle);
+  border-radius: 50%;
+  background: var(--paper);
+  content: "";
+}
+
+.education-entry::before {
+  top: 12px;
+  left: calc(-1 * var(--education-indent));
+}
+
+.education-entry-current::before,
+.study-point-current::before {
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .education-degree {
   margin-top: var(--space-2);
+  font-size: 14px;
+  line-height: 24px;
 }
 
-.education-studies {
+.study-timeline {
+  --study-axis-top: 88px;
+  --study-end-padding: 16px;
+  position: relative;
+  min-width: 0;
+  padding-bottom: var(--space-5);
+}
+
+.study-axis {
+  top: calc(var(--study-axis-top) - 8px);
+  left: 0;
+  width: calc(100% - 4px);
+  height: 16px;
+}
+
+.study-points {
   display: grid;
-  gap: var(--space-5);
-  margin-top: var(--space-5);
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0 var(--study-end-padding) 0 0;
+  list-style: none;
 }
 
-.education-studies > div {
-  display: grid;
-  grid-template-columns: 176px minmax(0, 1fr);
-  gap: var(--space-5);
+.study-points-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.education-studies dt {
+.study-points-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.study-point {
+  position: relative;
+  min-width: 0;
+}
+
+.study-point::before {
+  top: calc(var(--study-axis-top) - 4px);
+  left: 0;
+}
+
+.study-points-three .study-point:nth-child(2) {
+  text-align: center;
+}
+
+.study-points-three .study-point:nth-child(2)::before {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.study-point:last-child {
+  text-align: right;
+}
+
+.study-point:last-child::before {
+  right: 0;
+  left: auto;
+}
+
+.study-date {
   color: var(--subtle);
   font-size: 14px;
-  line-height: 28px;
+  line-height: 24px;
+  white-space: nowrap;
 }
 
-.education-studies dd {
+.study-name {
+  min-height: 48px;
+  margin-top: var(--space-1);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.study-detail {
+  margin-top: var(--space-1);
   color: var(--muted);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.study-detail abbr {
+  text-decoration: none;
+  cursor: help;
+}
+
+.study-intervals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: var(--space-6) 0 0;
+  padding: 0 var(--study-end-padding) 0 0;
+  list-style: none;
+}
+
+.study-intervals-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.study-interval {
+  min-width: 0;
+  padding-inline: var(--space-2);
+  text-align: center;
+}
+
+.study-field {
+  min-height: 24px;
+  color: var(--ink);
+  font-family: var(--font-code);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 24px;
 }
 
 .research-item p,
@@ -587,6 +726,11 @@ main,
     gap: var(--space-6);
   }
 
+  .education-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
   .hero {
     grid-template-columns: 120px minmax(0, 1fr);
     column-gap: var(--space-6);
@@ -678,9 +822,29 @@ main,
     gap: var(--space-5);
   }
 
-  .education-studies > div {
-    grid-template-columns: minmax(0, 1fr);
+  .education-timeline {
+    --education-indent: 16px;
+  }
+
+  .education-entries {
+    gap: var(--space-8);
+  }
+
+  .study-points {
     gap: var(--space-1);
+  }
+
+  .study-timeline {
+    --study-end-padding: 12px;
+  }
+
+  .study-name,
+  .study-field {
+    font-size: 14px;
+  }
+
+  .study-intervals:not(.study-intervals-single) .study-field {
+    min-height: 48px;
   }
 
   .work-figure {
