@@ -632,14 +632,23 @@ main,
 
 .contact-list > div {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  align-items: baseline;
-  gap: var(--space-5);
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
 }
 
 .contact-list dt {
-  color: var(--subtle);
-  font-size: 14px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 28px;
+  color: var(--muted);
+}
+
+.contact-logo {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
 }
 
 .contact-list a {
@@ -860,11 +869,6 @@ main,
     width: 160px;
     height: 144px;
     justify-self: center;
-  }
-
-  .contact-list > div {
-    grid-template-columns: 64px minmax(0, 1fr);
-    gap: var(--space-4);
   }
 
   .contact-list a {
