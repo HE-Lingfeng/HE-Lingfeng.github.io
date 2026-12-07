@@ -671,12 +671,6 @@ main,
   line-height: 24px;
 }
 
-.work-summary {
-  font-family: "Times New Roman", Times, serif;
-  font-size: 14px;
-  line-height: 20px;
-}
-
 .work-links {
   display: flex;
   flex-wrap: wrap;
@@ -998,6 +992,11 @@ main,
     --study-date-clearance: 24px;
     --study-axis-inset: 0px;
     margin-inline-start: calc(var(--education-axis-center) - var(--education-indent));
+  }
+
+  .study-point:first-child .study-name {
+    justify-self: start;
+    margin-inline-start: var(--space-2);
   }
 
   .study-date,
