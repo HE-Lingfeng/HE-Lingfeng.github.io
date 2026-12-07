@@ -17,9 +17,10 @@
       })();
     </script>
     <link rel="stylesheet" href="/css/fonts.css?v=20261127.2" />
-    <link rel="stylesheet" href="/css/style.css?v=20261127.14" />
-    <script src="/js/theme.js?v=20261126" defer></script>
+    <link rel="stylesheet" href="/css/style.css?v=20261207" />
+    <link rel="stylesheet" href="/css/liquid-glass.css?v=20261207" />
     <script src="/js/navigation.js?v=20261126" defer></script>
+    <script type="module" src="/js/liquid-glass.js?v=20261207"></script>
   </head>
   <body class="home" id="top">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -34,8 +35,7 @@
         <a href="/posts/">Notes</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button class="theme-toggle" type="button" data-theme-toggle
-        aria-label="Switch to light theme" aria-pressed="true">
+      <div class="theme-switch">
         <svg class="icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M20.9 12.9A9 9 0 0 1 11.1 3a9 9 0 1 0 9.8 9.9Z" />
         </svg>
@@ -43,8 +43,8 @@
           <circle cx="12" cy="12" r="4" />
           <path d="M12 3v1m0 16v1M3 12h1m16 0h1M5.6 5.6l.8.8m11.2 11.2.8.8m0-12.8-.8.8M6.4 17.6l-.8.8" />
         </svg>
-        <span data-theme-toggle-text>Dark</span>
-      </button>
+        <div class="theme-switch-control"></div>
+      </div>
     </header>
 
     <main id="main" tabindex="-1">
@@ -61,7 +61,7 @@
             <p>I am a Ph.D. candidate. I work on multimodal reasoning and generation, with broader interests in AI agents and Web3. I am also a strong proponent of libertarian principles.</p>
           </div>
           <div class="hero-actions">
-            <a class="button primary" href="#contact">Get in touch</a>
+            <a class="button primary" href="#contact" data-glass-host>Get in touch</a>
           </div>
         </div>
       </section>
@@ -79,14 +79,12 @@
           </svg>
           <ol class="education-entries" aria-label="Education, most recent first">
             <li class="education-entry education-entry-current">
+              <span class="education-node education-node-current" aria-hidden="true"></span>
               <div class="education-school">
                 <h3>Nanjing University of Science and Technology</h3>
                 <p class="education-degree">Ph.D. candidate in CS</p>
               </div>
               <div class="study-timeline">
-                <svg class="study-axis" aria-hidden="true" focusable="false">
-                  <line x1="4" y1="8" x2="100%" y2="8" marker-end="url(#education-timeline-arrow)" />
-                </svg>
                 <ol class="study-points study-points-two" aria-label="Doctoral studies, from enrollment to the present">
                   <li class="study-point">
                     <p class="study-date"><time datetime="2024-09">2024.09</time></p>
@@ -97,24 +95,28 @@
                     <p class="study-name">In progress</p>
                   </li>
                 </ol>
-                <ol class="study-intervals study-intervals-single" aria-label="Doctoral major and school">
+                <svg class="study-axis" aria-hidden="true" focusable="false">
+                  <line x1="0" y1="8" x2="100%" y2="8" marker-end="url(#education-timeline-arrow)" />
+                </svg>
+                <ol class="study-intervals study-intervals-single" aria-label="Doctoral major">
                   <li class="study-interval">
                     <p class="study-field">Computer Science</p>
-                    <p class="study-detail">CSE</p>
                   </li>
                 </ol>
               </div>
             </li>
 
             <li class="education-entry">
+              <span class="education-node education-node-complete" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                  <path d="m5 12 4.5 4.5L19 7" />
+                </svg>
+              </span>
               <div class="education-school">
                 <h3>Beijing Foreign Studies University</h3>
                 <p class="education-degree">B.Eng. in CS</p>
               </div>
               <div class="study-timeline">
-                <svg class="study-axis" aria-hidden="true" focusable="false">
-                  <line x1="4" y1="8" x2="100%" y2="8" marker-end="url(#education-timeline-arrow)" />
-                </svg>
                 <ol class="study-points study-points-three" aria-label="Undergraduate milestones, from enrollment through graduation">
                   <li class="study-point">
                     <p class="study-date"><time datetime="2019-09">2019.09</time></p>
@@ -129,14 +131,15 @@
                     <p class="study-name">Graduated</p>
                   </li>
                 </ol>
+                <svg class="study-axis" aria-hidden="true" focusable="false">
+                  <line x1="0" y1="8" x2="100%" y2="8" marker-end="url(#education-timeline-arrow)" />
+                </svg>
                 <ol class="study-intervals" aria-label="Undergraduate majors, by study period">
                   <li class="study-interval">
                     <p class="study-field">English Language</p>
-                    <p class="study-detail"><abbr title="School of English and International Studies">SEIS</abbr></p>
                   </li>
                   <li class="study-interval">
                     <p class="study-field">Computer Science</p>
-                    <p class="study-detail"><abbr title="School of Information Science and Technology">SIST</abbr></p>
                   </li>
                 </ol>
               </div>

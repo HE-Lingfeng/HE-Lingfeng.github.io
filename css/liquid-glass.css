@@ -1,0 +1,210 @@
+.home {
+  --glass-radius: 28px;
+  --glass-rim: color-mix(in srgb, var(--ink) 18%, var(--line));
+  --glass-shine: color-mix(in srgb, white 24%, transparent);
+  --glass-depth: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.home .site-header {
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.home .site-nav {
+  position: relative;
+  isolation: isolate;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--glass-rim);
+  border-radius: var(--glass-radius);
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 4px 12px var(--glass-depth);
+}
+
+.home .site-nav a {
+  position: relative;
+  isolation: isolate;
+  justify-content: center;
+  min-height: 40px;
+  padding-inline: var(--space-4);
+  border-radius: var(--glass-radius);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.home .site-nav a:hover,
+.home .site-nav a:focus-visible {
+  color: var(--ink);
+  background: var(--surface-soft);
+}
+
+.home .site-nav a[aria-current] {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
+.home .site-nav:has([data-glass-highlight]) a[aria-current] {
+  background: transparent;
+}
+
+.home .site-nav [data-glass-highlight] {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid var(--glass-rim);
+  border-radius: inherit;
+  background: var(--accent-soft);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 2px 4px var(--glass-depth);
+  pointer-events: none;
+}
+
+.home .site-nav[data-glass-moving] [data-glass-highlight] {
+  opacity: 0;
+}
+
+.home .site-nav[data-glass-traveling] a[aria-current]:not(:hover, :focus-visible) {
+  color: var(--muted);
+}
+
+.home .hero-actions .button {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--glass-rim);
+  border-radius: var(--glass-radius);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 4px 12px var(--glass-depth);
+  min-height: 48px;
+  font-weight: 600;
+}
+
+.theme-switch {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding-inline-end: var(--space-1);
+  color: var(--muted);
+}
+
+.theme-switch-control button {
+  --glass-surface: var(--paper);
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: var(--glass-radius);
+  background: transparent;
+  touch-action: none;
+}
+
+.theme-switch-control button::after {
+  position: absolute;
+  inset: -8px 0;
+  content: "";
+}
+
+.theme-switch-control canvas {
+  position: absolute;
+  pointer-events: none;
+}
+
+.theme-switch-control label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.theme-switch-control button:has(canvas:not([width])) {
+  background: var(--line-strong);
+}
+
+.theme-switch-control button[aria-checked="true"]:has(canvas:not([width])) {
+  background: var(--accent);
+}
+
+.theme-switch-control button:has(canvas:not([width]))::before {
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: 32px;
+  border-radius: inherit;
+  background: white;
+  content: "";
+}
+
+.theme-switch-control button[aria-checked="true"]:has(canvas:not([width]))::before {
+  inset-inline: auto 4px;
+}
+
+@media (max-width: 900px) {
+  .home .site-nav a {
+    padding-inline: var(--space-3);
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --header-offset: 164px;
+  }
+
+  .home .site-header {
+    row-gap: var(--space-2);
+  }
+
+  .theme-switch {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .home .site-nav a {
+    flex: 1 0 auto;
+    min-height: 44px;
+    padding-inline: var(--space-2);
+  }
+}
+
+@media (forced-colors: active) {
+  .home .site-nav canvas,
+  .home [data-glass-host] canvas {
+    display: none;
+  }
+
+  .home .site-nav [aria-current] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .theme-switch-control canvas {
+    visibility: hidden;
+  }
+
+  .theme-switch-control button {
+    border: 1px solid ButtonText;
+  }
+
+  .theme-switch-control button::before {
+    position: absolute;
+    inset: 3px auto 3px 3px;
+    width: 32px;
+    border-radius: inherit;
+    background: ButtonText;
+    content: "";
+  }
+
+  .theme-switch-control button[aria-checked="true"]::before {
+    inset-inline: auto 3px;
+  }
+
+  .home [data-glass-host] {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+
+  .home [data-glass-host]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 4px;
+  }
+}

@@ -385,7 +385,9 @@ main,
 }
 
 .education-timeline {
-  --education-indent: 32px;
+  --education-indent: 48px;
+  --education-node-size: 32px;
+  --education-axis-center: calc(var(--education-node-size) / 2);
   position: relative;
   min-width: 0;
   padding-left: var(--education-indent);
@@ -393,7 +395,6 @@ main,
 
 .education-axis,
 .study-axis {
-  position: absolute;
   overflow: visible;
   fill: none;
   stroke: var(--line-strong);
@@ -404,15 +405,16 @@ main,
 }
 
 .education-axis {
+  position: absolute;
   top: -16px;
-  left: -4px;
+  left: calc(var(--education-axis-center) - 8px);
   width: 16px;
   height: calc(100% + 16px);
 }
 
 .education-entries {
   display: grid;
-  gap: var(--space-9);
+  gap: var(--space-8);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -421,97 +423,123 @@ main,
 .education-entry {
   position: relative;
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: var(--space-6);
+  gap: var(--space-4);
 }
 
-.education-entry::before,
+.education-node {
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--education-indent));
+  display: grid;
+  place-items: center;
+  width: var(--education-node-size);
+  height: var(--education-node-size);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+
+.education-node-current {
+  background: color-mix(in srgb, var(--accent) 16%, var(--paper));
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 48%, transparent);
+}
+
+.education-node-current::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  content: "";
+}
+
+.education-node-complete {
+  color: var(--on-accent);
+  background: var(--accent);
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+}
+
+.education-node-complete .icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.25;
+}
+
+.education-school {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+}
+
+.education-degree {
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.study-timeline {
+  position: relative;
+  --study-edge: clamp(80px, 18%, 128px);
+  --study-axis-inset: calc(var(--education-indent) - var(--education-axis-center));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 0 auto;
+  min-width: 0;
+  padding-bottom: var(--space-3);
+}
+
+.study-axis {
+  position: relative;
+  top: -8px;
+  left: calc(-1 * var(--study-axis-inset));
+  width: calc(100% + var(--study-axis-inset) - 4px);
+  max-width: none;
+  height: 16px;
+}
+
+.study-points {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.study-points-two {
+  grid-template-columns: var(--study-edge) 1fr var(--study-edge) var(--study-trailing-space, 0px);
+}
+
+.study-points-two .study-point:last-child {
+  grid-column: 3;
+}
+
+.study-points-three {
+  grid-template-columns: var(--study-edge) minmax(0, 1fr) var(--study-edge);
+}
+
+.study-point {
+  position: relative;
+  min-width: 0;
+  padding-bottom: var(--space-3);
+  text-align: center;
+}
+
 .study-point::before {
   box-sizing: border-box;
   position: absolute;
+  z-index: 1;
+  inset: auto auto -4px 50%;
   width: 8px;
   height: 8px;
+  transform: translateX(-50%);
   border: 1px solid var(--subtle);
   border-radius: 50%;
   background: var(--paper);
   content: "";
 }
 
-.education-entry::before {
-  top: 12px;
-  left: calc(-1 * var(--education-indent));
-}
-
-.education-entry-current::before,
 .study-point-current::before {
   border-color: var(--accent);
   background: var(--accent);
-}
-
-.education-degree {
-  margin-top: var(--space-2);
-  font-size: 14px;
-  line-height: 24px;
-}
-
-.study-timeline {
-  --study-axis-top: 88px;
-  --study-end-padding: 16px;
-  position: relative;
-  min-width: 0;
-  padding-bottom: var(--space-5);
-}
-
-.study-axis {
-  top: calc(var(--study-axis-top) - 8px);
-  left: 0;
-  width: calc(100% - 4px);
-  height: 16px;
-}
-
-.study-points {
-  display: grid;
-  gap: var(--space-4);
-  margin: 0;
-  padding: 0 var(--study-end-padding) 0 0;
-  list-style: none;
-}
-
-.study-points-two {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.study-points-three {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.study-point {
-  position: relative;
-  min-width: 0;
-}
-
-.study-point::before {
-  top: calc(var(--study-axis-top) - 4px);
-  left: 0;
-}
-
-.study-points-three .study-point:nth-child(2) {
-  text-align: center;
-}
-
-.study-points-three .study-point:nth-child(2)::before {
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.study-point:last-child {
-  text-align: right;
-}
-
-.study-point:last-child::before {
-  right: 0;
-  left: auto;
 }
 
 .study-date {
@@ -522,7 +550,6 @@ main,
 }
 
 .study-name {
-  min-height: 48px;
   margin-top: var(--space-1);
   color: var(--ink);
   font-size: 16px;
@@ -530,28 +557,17 @@ main,
   line-height: 24px;
 }
 
-.study-detail {
-  margin-top: var(--space-1);
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 24px;
-}
-
-.study-detail abbr {
-  text-decoration: none;
-  cursor: help;
-}
-
 .study-intervals {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: var(--space-6) 0 0;
-  padding: 0 var(--study-end-padding) 0 0;
+  margin: var(--space-4) 0 0;
+  padding: 0 calc(var(--study-edge) / 2);
   list-style: none;
 }
 
 .study-intervals-single {
   grid-template-columns: minmax(0, 1fr);
+  padding-inline-end: calc(var(--study-edge) / 2 + var(--study-trailing-space, 0px));
 }
 
 .study-interval {
@@ -735,11 +751,6 @@ main,
     gap: var(--space-6);
   }
 
-  .education-entry {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-5);
-  }
-
   .hero {
     grid-template-columns: 120px minmax(0, 1fr);
     column-gap: var(--space-6);
@@ -841,28 +852,21 @@ main,
   }
 
   .education-timeline {
-    --education-indent: 16px;
+    --education-indent: 36px;
+    --education-node-size: 24px;
   }
 
   .education-entries {
-    gap: var(--space-8);
+    gap: var(--space-7);
   }
 
-  .study-points {
-    gap: var(--space-1);
-  }
-
-  .study-timeline {
-    --study-end-padding: 12px;
+  .study-interval {
+    padding-inline: var(--space-1);
   }
 
   .study-name,
   .study-field {
     font-size: 14px;
-  }
-
-  .study-intervals:not(.study-intervals-single) .study-field {
-    min-height: 48px;
   }
 
   .work-figure {
@@ -881,6 +885,18 @@ main,
 
   .page-section {
     padding-top: var(--space-7);
+  }
+}
+
+@media (min-width: 761px) {
+  .education-entry-current .study-timeline {
+    --study-trailing-space: 12%;
+  }
+}
+
+@media (forced-colors: active) {
+  .education-node-current::before {
+    background: CanvasText;
   }
 }
 

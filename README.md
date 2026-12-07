@@ -1,6 +1,6 @@
 # Lingfeng He · Personal Research Lab
 
-Personal academic website of Lingfeng He, hosted via GitHub Pages. Semantic HTML, CSS custom properties, and vanilla JavaScript. No framework, build step, or runtime dependencies.
+Personal academic website of Lingfeng He, hosted via GitHub Pages. The static site ships a self-contained Liquid Glass bundle for the homepage controls.
 
 ## Preview
 
@@ -18,10 +18,13 @@ python3 -m http.server 8000
 ├── 404.html            # Custom not-found page
 ├── css/
 │   ├── style.css       # Theme tokens, spacing scale, layouts, responsive rules
-│   └── fonts.css       # System sans-serif stack and section heading font
+│   ├── fonts.css       # System sans-serif stack and section heading font
+│   └── liquid-glass.css # Homepage controls
 ├── js/
-│   ├── theme.js        # Theme toggle and preference persistence
+│   ├── theme.js        # Theme toggle on secondary pages
+│   ├── liquid-glass.js # Prebuilt homepage component bundle
 │   └── navigation.js   # Current-section navigation
+├── _liquid-glass/      # Homepage component source and bundle dependencies
 ├── assets/             # Portrait, publication figures, and locally hosted fonts
 └── .agents/skills/
     └── project-ui-design/SKILL.md
@@ -35,10 +38,17 @@ The site uses neutral surfaces, a restrained accent, and open lists with generou
 
 Before finishing a UI change, inspect actual browser rendering at desktop and mobile widths in both themes. Verify keyboard focus, navigation anchors, image loading, and text wrapping.
 
+Regenerate the checked-in bundle when editing `_liquid-glass/`. It includes the original [Liquid Glass UI source](https://github.com/bilalgursen/liquid-glass/tree/6dedc5d0e7f54b04740bf250d82dab23f9f0a72e). GitHub Pages serves the generated file directly.
+
+```sh
+npm --prefix _liquid-glass ci
+npm --prefix _liquid-glass run build
+```
+
 ## Content
 
 - Keep the homepage curated: selected publications, active projects, and current research.
-- Keep education in reverse chronological order along an upward vertical timeline. Within each university, place dated milestones above the horizontal arrow; show each major in Google Sans Code Italic and its school in upright system sans-serif below the interval it belongs to, without repeating dates. BFSU's September 2020 change-of-major milestone separates English Language from Computer Science; graduation is in June 2024.
+- Keep education in reverse chronological order along an upward vertical timeline. Within each university, place dated milestones above the horizontal arrow and show each major in Google Sans Code Italic below its interval. BFSU's September 2020 change-of-major milestone separates English Language from Computer Science. Graduation is in June 2024.
 - Put research notes, paper reading, agent logs, and retrospectives under `/posts/`.
 - Keep publication facts, authorship, and source links accurate when changing presentation.
 - Keep the stack lightweight; add richer interactions only when the content needs them.

@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "esbuild home.tsx --bundle --minify --format=esm --jsx=automatic --banner:js=\"/*! Liquid Glass UI · bilalgursen/liquid-glass @ 6dedc5d · MIT · /assets/liquid-glass-LICENSE.txt · UI SDK · /assets/ui-sdk-LICENSE.txt · React · /assets/react-LICENSE.txt */\" --outfile=../js/liquid-glass.js"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.13",
+    "@ui-sdk/react": "0.1.0-beta.13",
+    "esbuild": "0.28.2",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  }
+}

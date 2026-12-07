@@ -11,7 +11,7 @@ description: 在本项目新建、修改或审查网页界面时使用，执行�
 
 - 写页面前读完本文件，确认字体和图标资源已可用，再编写界面代码。
 - 先查看目标页面及 `css/style.css`、`css/fonts.css`；涉及主题切换时查看 `js/theme.js`，复用现有 class 和设计 token。
-- 本项目使用静态 HTML、CSS 和原生 JavaScript，无构建步骤。保持这一实现方式，不为套用规范额外引入框架或构建流程。
+- 本项目使用静态 HTML、CSS 和 JavaScript，发布直接使用仓库内的静态文件。修改首页 Liquid Glass 控件时，按 README 重新生成预构建的脚本。
 - 桌面网站和后台系统适用全部条款；纯移动端可省略桌面多级菜单要求。
 - 旧页面存在不符合本规范的样式时，处理本次任务涉及的界面，避免将局部需求扩展为全站重构。
 
@@ -22,7 +22,7 @@ description: 在本项目新建、修改或审查网页界面时使用，执行�
 - 用对齐和间距表达层级，不用文案重复解释页面结构。
 - 手机端（560px 及以下）章节标题使用 20px、28px 行高；章节内容整体比标题向内缩进 8px，仅在章节这一层添加缩进，避免逐层累加。桌面端保留原有标题字号和双栏对齐。
 - 手机端论文配图 `.work-figure` 在对应的正文列内水平居中。
-- Education 时间轴使用一体 SVG，通过原生 marker 为线条附加箭头，共享端点、描边和缩放方式；不要将 CSS 线段与独立箭头图标拼接。
+- Education 的两条横轴接到同一根竖轴。使用 SVG 线条和原生 marker 绘制箭头，日期节点在横轴上方，专业名称在对应区间下方。已完成条目用实心对号，进行中条目用带光晕的圆点，颜色沿用主按钮强调色。
 
 ## 色彩、对比与留白
 
@@ -54,7 +54,7 @@ description: 在本项目新建、修改或审查网页界面时使用，执行�
 
 - 正文、控件、个人姓名和章节内每一项的标题统一沿用系统无衬线字体栈 `--font-ui` / `--font-text`。
 - 章节标题是用户指定的字体例外：`.section > h2` 和 `.page-section > h1` 使用 `--font-section` 对应的 Google Sans Code Italic，字重 600。字体从 `assets/fonts/google-sans-code/` 本地加载，保留随附许可；不要将该斜体扩散到条目标题或正文。
-- Education 横线下方的专业名称 `.study-field` 是另一处用户指定的字体例外：使用 `--font-code` 对应的 Google Sans Code Italic，字重 500；学院缩写保持系统无衬线正体。专业区间由上方的日期节点划分，下方不重复日期。
+- Education 横线下方的专业名称 `.study-field` 使用 `--font-code` 对应的 Google Sans Code Italic，字重 500。专业区间由上方的日期节点划分，下方不重复日期。
 - 左上角品牌统一为 `HLF Lab: 1 human + N AI agents`，使用 `--font-code` 对应的 Google Sans Code。`.brand-name` 为正体 22px、字重 700；`.brand-tagline` 为 14px、字重 500，仅 `human` 和 `AI agents` 使用斜体，`1`、`+`、`N` 保持正体。允许窄屏自然换行；760px 及以下将导航排到下一行。
 - 标题默认 18px，手机端章节标题为 20px，字重 600 或 700；正文 16px 或 14px，字重 400 或 500。
 - 所有间距，包括 `margin`、`padding`、`gap`，必须为 4px 的整数倍，例如 4、8、12、16、24、32px。禁止 7px、13px 等任意间距。
