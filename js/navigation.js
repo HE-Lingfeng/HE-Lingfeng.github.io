@@ -5,15 +5,13 @@
   const sections = Array.from(header.querySelectorAll('.site-nav a[href^="#"]'))
     .map((link) => ({ link, section: document.getElementById(link.hash.slice(1)) }))
     .filter(({ section }) => section);
+  if (sections.length === 0) return;
 
   let currentLink;
   let frame;
 
   const updateNavigation = () => {
     frame = undefined;
-    header.toggleAttribute("data-scrolled", window.scrollY > 16);
-    if (sections.length === 0) return;
-
     const marker = Math.max(header.getBoundingClientRect().bottom + 32,
       window.innerHeight * 0.25);
     const atBottom = window.scrollY + window.innerHeight >=

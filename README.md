@@ -48,7 +48,7 @@ npm --prefix _liquid-glass run build
 ## Content
 
 - Keep the homepage curated: selected publications, active projects, and current research.
-- Keep education in reverse chronological order along an upward vertical timeline. Within each university, place dated milestones above the horizontal arrow and show each major in Google Sans Code Italic below its interval. BFSU's September 2020 change-of-major milestone separates English Language from Computer Science. Graduation is in June 2024.
+- Keep education in reverse chronological order along an upward vertical timeline. Place milestone labels above each horizontal arrow and put dates and majors on the same row below it. Center each major in its study interval and set it in Google Sans Code Italic. BFSU's September 2020 change-of-major milestone separates English Language from Computer Science. Graduation is in June 2024.
 - Put research notes, paper reading, agent logs, and retrospectives under `/posts/`.
 - Keep publication facts, authorship, and source links accurate when changing presentation.
 - Keep the stack lightweight; add richer interactions only when the content needs them.

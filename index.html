@@ -17,9 +17,10 @@
       })();
     </script>
     <link rel="stylesheet" href="/css/fonts.css?v=20261127.2" />
-    <link rel="stylesheet" href="/css/style.css?v=20261207" />
+    <link rel="stylesheet" href="/css/style.css?v=20261207.9" />
     <link rel="stylesheet" href="/css/liquid-glass.css?v=20261207" />
-    <script src="/js/navigation.js?v=20261126" defer></script>
+    <script src="/js/navigation.js?v=20261207" defer></script>
+    <script src="/js/contact.js" defer></script>
     <script type="module" src="/js/liquid-glass.js?v=20261207"></script>
   </head>
   <body class="home" id="top">
@@ -72,10 +73,14 @@
           <svg class="education-axis" aria-hidden="true" focusable="false">
             <defs>
               <marker id="education-timeline-arrow" markerWidth="8" markerHeight="10" refX="6" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-                <path d="M2 1 6 5 2 9" />
+                <path class="timeline-future" d="M2 1 6 5 2 9" />
+              </marker>
+              <marker id="education-timeline-arrow-accent" markerWidth="8" markerHeight="10" refX="6" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+                <path class="study-arrow-elapsed" d="M2 1 6 5 2 9" />
               </marker>
             </defs>
-            <line x1="8" y1="100%" x2="8" y2="4" marker-end="url(#education-timeline-arrow)" />
+            <line class="timeline-elapsed" x1="8" y1="100%" x2="8" y2="48" />
+            <line class="timeline-future" x1="8" y1="48" x2="8" y2="4" marker-end="url(#education-timeline-arrow)" />
           </svg>
           <ol class="education-entries" aria-label="Education, most recent first">
             <li class="education-entry education-entry-current">
@@ -87,16 +92,17 @@
               <div class="study-timeline">
                 <ol class="study-points study-points-two" aria-label="Doctoral studies, from enrollment to the present">
                   <li class="study-point">
-                    <p class="study-date"><time datetime="2024-09">2024.09</time></p>
                     <p class="study-name">Started</p>
+                    <p class="study-date"><time datetime="2024-09">2024.09</time></p>
                   </li>
                   <li class="study-point study-point-current">
-                    <p class="study-date">Present</p>
                     <p class="study-name">In progress</p>
+                    <p class="study-date">Present</p>
                   </li>
                 </ol>
                 <svg class="study-axis" aria-hidden="true" focusable="false">
-                  <line x1="0" y1="8" x2="100%" y2="8" marker-end="url(#education-timeline-arrow)" />
+                  <line class="timeline-elapsed" x1="0" y1="8" x2="66.6667%" y2="8" />
+                  <line class="timeline-future" x1="66.6667%" y1="8" x2="100%" y2="8" marker-end="url(#education-timeline-arrow)" />
                 </svg>
                 <ol class="study-intervals study-intervals-single" aria-label="Doctoral major">
                   <li class="study-interval">
@@ -119,20 +125,20 @@
               <div class="study-timeline">
                 <ol class="study-points study-points-three" aria-label="Undergraduate milestones, from enrollment through graduation">
                   <li class="study-point">
-                    <p class="study-date"><time datetime="2019-09">2019.09</time></p>
                     <p class="study-name">Started</p>
+                    <p class="study-date"><time datetime="2019-09">2019.09</time></p>
                   </li>
                   <li class="study-point">
-                    <p class="study-date"><time datetime="2020-09">2020.09</time></p>
                     <p class="study-name">Switched majors</p>
+                    <p class="study-date"><time datetime="2020-09">2020.09</time></p>
                   </li>
                   <li class="study-point">
-                    <p class="study-date"><time datetime="2024-06">2024.06</time></p>
                     <p class="study-name">Graduated</p>
+                    <p class="study-date"><time datetime="2024-06">2024.06</time></p>
                   </li>
                 </ol>
                 <svg class="study-axis" aria-hidden="true" focusable="false">
-                  <line x1="0" y1="8" x2="100%" y2="8" marker-end="url(#education-timeline-arrow)" />
+                  <line class="timeline-elapsed" x1="0" y1="8" x2="100%" y2="8" marker-end="url(#education-timeline-arrow-accent)" />
                 </svg>
                 <ol class="study-intervals" aria-label="Undergraduate majors, by study period">
                   <li class="study-interval">
@@ -170,39 +176,48 @@
         <h2 id="work-title">Publications</h2>
         <div class="work-list">
           <article class="work-item">
-            <a class="work-figure" href="/assets/papers/msvi.webp" aria-label="View figure: Learning Minimal Sufficient Visual Intervention for Instruction-Based Image Editing">
+            <figure class="work-figure">
               <img src="/assets/papers/msvi.webp" alt="MSVI pipeline showing structured edit planning, adaptive grounding, and flow-matching generation" width="700" height="762" loading="lazy" decoding="async" />
-            </a>
+            </figure>
             <div class="work-content">
               <h3>Learning Minimal Sufficient Visual Intervention for Instruction-Based Image Editing</h3>
               <p class="work-meta">2026 · Preprint · First author</p>
-              <p>MSVI learns minimal sufficient visual interventions to fulfill editing instructions while preserving unrelated content. It combines multimodal planning with flow-matching generation, supported by the MSVI-13K dataset.</p>
+              <p class="work-summary">MSVI learns minimal sufficient visual interventions to fulfill editing instructions while preserving unrelated content. It combines multimodal planning with flow-matching generation, supported by the MSVI-13K dataset.</p>
             </div>
           </article>
           <article class="work-item">
-            <a class="work-figure" href="/assets/papers/r-genie.webp" aria-label="View figure: Reasoning-Guided Generative Image Editing">
+            <figure class="work-figure">
               <img src="/assets/papers/r-genie.webp" alt="R-Genie architecture for reasoning-guided image editing" width="710" height="740" loading="lazy" decoding="async" />
-            </a>
+            </figure>
             <div class="work-content">
               <h3>Reasoning-Guided Generative Image Editing</h3>
               <p class="work-meta">2026 · arXiv preprint · Co-first author</p>
-              <p>This work explores image editing tasks that require world knowledge, abstract intent, and implicit user needs, studying how multimodal language understanding can be connected with visual generation through a more robust reasoning bridge.</p>
-              <div class="link-row">
-                <a href="https://arxiv.org/abs/2505.17768">arXiv</a>
+              <p class="work-summary">This work explores image editing tasks that require world knowledge, abstract intent, and implicit user needs, studying how multimodal language understanding can be connected with visual generation through a more robust reasoning bridge.</p>
+              <div class="work-links">
+                <a class="link-badge" href="https://arxiv.org/abs/2505.17768" aria-label="arXiv: R-Genie">
+                  <img src="/assets/icons/arxiv.png" alt="" width="16" height="16" loading="lazy" />
+                  arXiv
+                </a>
               </div>
             </div>
           </article>
           <article class="work-item">
-            <a class="work-figure" href="/assets/papers/roi-extraction.webp" aria-label="View figure: Weakly-supervised ROI Extraction Method Based on Contrastive Learning for Remote Sensing Images">
+            <figure class="work-figure">
               <img src="/assets/papers/roi-extraction.webp" alt="Multiscale pseudo-label generation and contrastive learning for ROI extraction" width="1092" height="510" loading="lazy" decoding="async" />
-            </a>
+            </figure>
             <div class="work-content">
               <h3>Weakly-supervised ROI Extraction Method Based on Contrastive Learning for Remote Sensing Images</h3>
-              <p class="work-meta">2023 · IGARSS · EI indexed · First author</p>
-              <p>This work uses Grad-CAM to generate pseudo labels and applies contrastive learning to mitigate label noise in weakly supervised ROI extraction for remote sensing images.</p>
-              <div class="link-row">
-                <a href="https://arxiv.org/abs/2305.05887">arXiv</a>
-                <a href="https://ieeexplore.ieee.org/document/10283054">IEEE Xplore</a>
+              <p class="work-meta">2023 · IGARSS · First author</p>
+              <p class="work-summary">This work uses Grad-CAM to generate pseudo labels and applies contrastive learning to mitigate label noise in weakly supervised ROI extraction for remote sensing images.</p>
+              <div class="work-links">
+                <a class="link-badge" href="https://arxiv.org/abs/2305.05887" aria-label="arXiv: Weakly-supervised ROI Extraction">
+                  <img src="/assets/icons/arxiv.png" alt="" width="16" height="16" loading="lazy" />
+                  arXiv
+                </a>
+                <a class="link-badge" href="https://ieeexplore.ieee.org/document/10283054" aria-label="IEEE Xplore: Weakly-supervised ROI Extraction">
+                  <img src="/assets/icons/ieee-xplore.ico" alt="" width="16" height="16" loading="lazy" />
+                  IEEE Xplore
+                </a>
               </div>
             </div>
           </article>
@@ -213,15 +228,12 @@
         <h2 id="projects-title">Projects</h2>
         <div class="project-list">
           <article class="project-item">
-            <h3>Animal Health Monitoring System</h3>
+            <h3><span class="project-owner">HE-Lingfeng/</span><wbr>Animal-Health-Monitoring-System</h3>
             <p>A farm animal monitoring system that uses YOLO-based behavior detection, tracking, video streams, and DeepSeek-powered health analysis to help inspect activity patterns and potential risks.</p>
           </article>
           <article class="project-item">
-            <h3>LabCrew Agent Design</h3>
+            <h3><a href="https://github.com/HE-Lingfeng/LabCrew"><span class="project-owner">HE-Lingfeng/</span><wbr>LabCrew</a></h3>
             <p>A local-first research assistant built around a coordinator and focused subagents for paper reading, literature cards, proposal generation, experiment planning, writing, and presentation work.</p>
-            <div class="link-row">
-              <a href="https://github.com/HE-Lingfeng/LabCrew.git" aria-label="LabCrew GitHub repository">GitHub</a>
-            </div>
           </article>
         </div>
       </section>
@@ -236,7 +248,7 @@
                 <path d="m4 7 8 6 8-6" />
               </svg>
             </dt>
-            <dd><a href="mailto:lingfeng.he@njust.edu.cn" aria-label="Email: lingfeng.he@njust.edu.cn">lingfeng.he@njust.edu.cn</a></dd>
+            <dd><a href="#contact" data-contact-email>lingfeng dot he AT njust dot edu dot cn</a></dd>
           </div>
           <div>
             <dt>

@@ -25,7 +25,7 @@ git push origin main
 - `css/style.css` — semantic light/dark tokens, 4px spacing scale, content breakpoints at 900px and 560px, and a header breakpoint at 760px.
 - `css/fonts.css` — the system sans-serif stack with CJK fallbacks, plus locally hosted Google Sans Code for the brand and section headings.
 - `js/theme.js` — accessible theme toggle; persists the selected theme when localStorage is available.
-- `js/navigation.js` — scroll-based current-section navigation and header state.
+- `js/navigation.js` — scroll-based current-section navigation.
 - `assets/` — portrait and publication figures.
 
 ## Design system
