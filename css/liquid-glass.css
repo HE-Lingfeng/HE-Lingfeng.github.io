@@ -6,7 +6,7 @@
 }
 
 .home .site-header {
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  background-color: color-mix(in srgb, var(--paper) 88%, transparent);
   backdrop-filter: blur(16px);
 }
 
