@@ -1060,3 +1060,52 @@ main,
     scroll-behavior: auto;
   }
 }
+
+/* Notes archive */
+:root { --note-highlight: #51401d; }
+:root[data-theme="light"] { --note-highlight: #ffe58e; }
+.posts-list:has(.note-link) .empty-state { display: none; }
+.note-group + .note-group { margin-top: 32px; }
+.note-group h2 {
+  font: 700 20px/28px var(--font-ui);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+.note-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  padding: 12px 16px 12px 24px;
+  gap: 4px;
+  border-radius: var(--radius-image);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.note-link + .note-link::before {
+  content: "";
+  position: absolute;
+  inset: 0 16px auto 24px;
+  border-top: 1px solid var(--line);
+}
+.note-link:is(:hover, :focus-visible, :active) {
+  background: var(--note-highlight);
+  text-decoration: none;
+}
+.note-link:is(:hover, :focus-visible, :active)::before,
+.note-link:is(:hover, :focus-visible, :active) + .note-link::before { border-color: transparent; }
+.note-link strong { font-size: 18px; overflow-wrap: anywhere; }
+.note-meta, .note-folder {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+}
+.note-meta time { flex: none; color: var(--ink); }
+.note-meta span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.note-folder { gap: 4px; font-size: 14px; }
+.note-folder .icon { width: 20px; height: 20px; }
+@media (max-width: 560px) {
+  .note-link { padding-inline: 8px; }
+  .note-link + .note-link::before { inset-inline: 8px; }
+}

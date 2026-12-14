@@ -17,9 +17,10 @@
       })();
     </script>
     <link rel="stylesheet" href="/css/fonts.css?v=20261214.4" />
-    <link rel="stylesheet" href="/css/style.css?v=20261214.4" />
+    <link rel="stylesheet" href="/css/style.css?v=20261214.5" />
     <script src="/js/theme.js?v=20261126" defer></script>
     <script src="/js/navigation.js?v=20261207" defer></script>
+    <script src="/js/notes.js" defer></script>
   </head>
   <body class="inner-page" id="top">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -47,12 +48,23 @@
       </button>
     </header>
 
+    <svg width="0" height="0" aria-hidden="true">
+      <symbol id="folder" viewBox="0 0 24 24">
+        <path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z M3 9h18" />
+      </symbol>
+    </svg>
     <main id="main" tabindex="-1">
       <section class="section page-section" aria-labelledby="posts-title">
         <h1 id="posts-title">Notes</h1>
         <div class="posts-list">
-          <!-- Add published articles here, most recent first. -->
-          <p class="empty-state">No notes published yet.</p>
+          <!-- For each published note, copy this link outside the comment.
+          <a class="note-link" href="/posts/slug/">
+            <strong>Title</strong>
+            <span class="note-meta"><time datetime="2026-12-14">2026/12/14</time><span>Short excerpt</span></span>
+            <span class="note-folder"><svg class="icon" aria-hidden="true"><use href="#folder" /></svg>Notes</span>
+          </a>
+          -->
+          <p class="empty-state">This guy’s a little lazy, but he says he’ll post something soon.</p>
         </div>
       </section>
     </main>
