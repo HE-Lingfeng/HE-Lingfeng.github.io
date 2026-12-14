@@ -290,14 +290,12 @@ main,
 }
 
 .name-zh {
-  filter: url("#signature-ink");
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
   width: 144px;
   min-width: 0;
   height: auto;
-}
-
-:root:not([data-theme="light"]) .name-zh {
-  filter: url("#signature-ink") invert(1);
 }
 
 .hero-copy {
