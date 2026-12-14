@@ -280,6 +280,21 @@ main,
   grid-column: 2;
 }
 
+.hero-heading h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+}
+
+.name-zh {
+  font-family: var(--font-name-zh);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 52px;
+  white-space: nowrap;
+}
+
 .hero-copy {
   max-width: 640px;
 }
@@ -905,6 +920,16 @@ main,
     grid-row: 1;
     width: 80px;
     border-radius: var(--radius-image) var(--radius-image) 24px var(--radius-control);
+  }
+
+  .hero-heading h1 {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .name-zh {
+    font-size: 40px;
+    line-height: 48px;
   }
 
   .hero-heading {

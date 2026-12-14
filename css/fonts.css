@@ -1,3 +1,19 @@
+/* https://github.com/google/fonts/tree/main/ofl/figtree */
+@font-face {
+  font-family: "Figtree";
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/assets/fonts/figtree/Figtree.woff2") format("woff2");
+}
+
+/* Original lettering for 何凌峰. */
+@font-face {
+  font-family: "HLF Shoujin";
+  font-display: swap;
+  src: url("/assets/fonts/hlf-shoujin/HLFShoujin.woff2") format("woff2");
+  unicode-range: U+4F55, U+51CC, U+5CF0;
+}
+
 /* Source: https://github.com/google/fonts/tree/main/ofl/googlesanscode */
 @font-face {
   font-family: "Google Sans Code";
@@ -16,8 +32,9 @@
 }
 
 :root {
-  --font-ui: "Matter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+  --font-ui: "Figtree", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+  --font-name-zh: "HLF Shoujin", "Kaiti SC", KaiTi, serif;
   --font-text: var(--font-ui);
   --font-code: "Google Sans Code", ui-monospace, "SFMono-Regular", Consolas, monospace;
   --font-section: var(--font-code);
