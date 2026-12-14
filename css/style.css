@@ -282,17 +282,21 @@ main,
 
 .hero-heading h1 {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-1) var(--space-4);
+  gap: var(--space-4);
+  font-size: 24px;
+  line-height: 32px;
+  white-space: nowrap;
 }
 
 .name-zh {
-  font-family: var(--font-name-zh);
-  font-size: 44px;
-  font-weight: 400;
-  line-height: 52px;
-  white-space: nowrap;
+  width: 144px;
+  min-width: 0;
+  height: auto;
+}
+
+:root:not([data-theme="light"]) .name-zh {
+  filter: invert(1);
 }
 
 .hero-copy {
@@ -923,13 +927,8 @@ main,
   }
 
   .hero-heading h1 {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .name-zh {
-    font-size: 40px;
-    line-height: 48px;
+    gap: var(--space-2);
+    font-size: clamp(18px, 5.3vw, 24px);
   }
 
   .hero-heading {
@@ -1024,6 +1023,15 @@ main,
 }
 
 @media (max-width: 380px) {
+  .hero {
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: var(--space-3);
+  }
+
+  .portrait {
+    width: 64px;
+  }
+
   .study-timeline {
     --study-edge: 48px;
     --study-date-clearance: 24px;
