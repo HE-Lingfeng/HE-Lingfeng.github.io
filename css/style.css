@@ -637,6 +637,21 @@ main,
   line-height: 24px;
 }
 
+.education-school h3,
+.work-content h3 {
+  text-wrap: balance;
+}
+
+.hero-intro p,
+.summary {
+  text-wrap: pretty;
+}
+
+.research-item .summary,
+.project-item .summary {
+  max-width: 65ch;
+}
+
 .research-item p,
 .project-item > p {
   margin-top: var(--space-3);
@@ -957,20 +972,38 @@ main,
 
   .work-item {
     grid-template-columns: clamp(64px, 24%, 112px) minmax(0, 1fr);
-    gap: var(--space-3);
+    gap: var(--space-1) var(--space-3);
+  }
+
+  /* Keep the figure beside the title and metadata only. */
+  .work-content {
+    display: contents;
   }
 
   .work-figure {
+    grid-row: 1 / 3;
     aspect-ratio: 1;
     padding: var(--space-1);
   }
 
   .work-content h3 {
+    align-self: end;
     font-size: 16px;
     line-height: 20px;
   }
 
+  .work-content .summary,
+  .work-links {
+    grid-column: 1 / -1;
+    margin-top: var(--space-2);
+  }
+
+  .work-content .summary {
+    line-height: 24px;
+  }
+
   .work-meta {
+    margin: 0;
     font-size: 12px;
     line-height: 20px;
   }
@@ -1006,6 +1039,7 @@ main,
   .study-date,
   .study-field {
     font-size: 12px;
+    line-height: 16px;
   }
 
   .contact-list a {
@@ -1042,10 +1076,14 @@ main,
     justify-self: start;
     margin-inline-start: var(--space-2);
   }
+}
 
-  .study-date,
-  .study-field {
-    font-size: 11px;
+@media (max-width: 350px) {
+  /* The two majors no longer fit between the three dates. */
+  .study-points-three ~ .study-intervals {
+    grid-row: 4;
+    padding-top: var(--space-1);
+    --study-date-clearance: 4px;
   }
 }
 

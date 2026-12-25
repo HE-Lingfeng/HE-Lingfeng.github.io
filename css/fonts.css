@@ -6,6 +6,17 @@
   src: url("/assets/fonts/figtree/Figtree.woff2") format("woff2");
 }
 
+/* Match the homepage introduction's line breaks while Figtree loads. */
+@font-face {
+  font-family: "Figtree Intro Fallback";
+  src: local("Arial");
+  size-adjust: 101%;
+}
+
+.hero-intro {
+  font-family: "Figtree", "Figtree Intro Fallback", var(--font-text);
+}
+
 /* Source: https://github.com/google/fonts/tree/main/ofl/googlesanscode */
 @font-face {
   font-family: "Google Sans Code";
